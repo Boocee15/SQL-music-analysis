@@ -1,0 +1,53 @@
+-- Project: SQL Music Store Analysis
+-- This script contains queries to analyze the Chinook sample database.
+
+-- Query 1: Top 10 Highest-Spending Customers
+-- This query finds the top 10 customers by their total purchase amount.
+
+SELECT
+    c.FirstName,
+    c.LastName,
+    SUM(i.Total) AS TotalSpent
+FROM
+    Customer c
+JOIN
+    Invoice i ON c.CustomerId = i.CustomerId
+GROUP BY
+    c.CustomerId, c.FirstName, c.LastName
+ORDER BY
+    TotalSpent DESC
+LIMIT 10;
+
+
+-- Query 2: Top 5 Countries by Customer Count
+-- This query finds the 5 countries with the most customers.
+
+SELECT
+    Country,
+    COUNT(CustomerId) AS CustomerCount
+FROM
+    Customer
+GROUP BY
+    Country
+ORDER BY
+    CustomerCount DESC
+LIMIT 5;
+
+
+-- Query 3: Top 5 Best-Selling Music Genres
+-- This query finds the top 5 genres by the total number of tracks sold.
+
+SELECT
+    g.Name AS GenreName,
+    SUM(il.Quantity) AS TotalSold
+FROM
+    Genre g
+JOIN
+    Track t ON g.GenreId = t.GenreId
+JOIN
+    InvoiceLine il ON t.TrackId = il.TrackId
+GROUP BY
+    g.Name
+ORDER BY
+    TotalSold DESC
+LIMIT 5;
